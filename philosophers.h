@@ -8,7 +8,12 @@
 typedef struct s_philo
 {
 	int 			content;
-	int 			index;
+	int				num_of_philo;
+	int				time_to_die;
+	int				time_to_eat;
+	int				time_to_sleep;
+	int 			max_meals;
+	// int 			index;
 	struct s_philo	*next;
 }	t_philo;
 
