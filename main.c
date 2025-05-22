@@ -9,24 +9,24 @@ long get_time(void)
 static int parse(char **av, t_data *data)
 {
 	int i;
-    data.start_time = get_time;
+    data->start_time = get_time;
 
-	i = 0;
+	i = 1;
 	while(av[i])
 	{
 		num = ft_atoi_pro(av[i]);
 		if (num <= 0 || num > 2147483647)
 			return (1);
 		else if (i == 1)
-			philo->num_of_philo = num;
+			data->num_of_philo = num;
 		else if (i == 2)
-			philo->time_to_die = num;
+			data->time_to_die = num;
 		else if (i == 3)
-			philo->time_to_eat = num;
+			data->time_to_eat = num;
 		else if (i == 4)
-			philo->time_to_sleep = num;
+			data->time_to_sleep = num;
 		else if (i == 5)
-			philo->max_meals = num;
+			data->max_meals = num;
 		i++;
 	}
 
@@ -37,7 +37,7 @@ int main(int ac, char **av)
 {
     int  num;
 	t_data data;
-	t_philo *philo = NULL;
+	t_philo *philo;
 	
 	i = 1;
 	philo = ft_lstnew(0);
@@ -58,4 +58,19 @@ int main(int ac, char **av)
 	// }
 		
 
+}
+
+
+int	main(int ac, char **av)
+{
+	t_config	config;
+	t_philo		*philos;
+
+	if (!parse_args(ac, av, &config))
+		return (error_exit("Invalid args"));
+	if (!init_simulation(&config, &philos))
+		return (error_exit("Init failed"));
+	start_threads(&config, philos);
+	cleanup(&config, philos);
+	return (0);
 }
