@@ -37,8 +37,8 @@ void	eat(t_philo *philo)
 	ft_usleep(philo->data->time_to_eat);
 	philo->meals_eaten++;
 
-	pthread_mutex_unlock(philo->left_fork);
 	pthread_mutex_unlock(philo->right_fork);
+	pthread_mutex_unlock(philo->left_fork);
 }
 
 void	*philo_routine(void *arg)
@@ -47,7 +47,7 @@ void	*philo_routine(void *arg)
 
 	philo = (t_philo *)arg;
 	if (philo->id % 2 == 0)
-		ft_usleep(1);
+		ft_usleep(philo->data->time_to_eat / 2);
 	while (!philo->data->is_dead)
 	{
 		eat(philo);
@@ -57,6 +57,8 @@ void	*philo_routine(void *arg)
 		print_action(philo, "is sleeping");
 		ft_usleep(philo->data->time_to_sleep);
 		print_action(philo, "is thinking");
+		if (philo->data->num_of_philo % 2 == 1)
+			ft_usleep(philo->data->time_to_eat / 2);
 	}
 	return (NULL);
 }
@@ -71,6 +73,7 @@ void	start_threads(t_data *data)
 	{
 		pthread_create(&data->philos[i].thread, NULL, 
 			&philo_routine, &data->philos[i]);
+		usleep(100);
 		i++;
 	}
 }
