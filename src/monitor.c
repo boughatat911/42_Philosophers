@@ -35,4 +35,4 @@ void	monitor_philos(t_data *data)
 		}
 		usleep(100);
 	}
-} 
+}
