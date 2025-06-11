@@ -228,6 +228,7 @@ Test your implementation with various scenarios:
    - Implement efficient sleep
 
 ## Resources
+- [Threads, Mutexes and Concurrent Programming in C](https://www.codequoi.com/en/threads-mutexes-and-concurrent-programming-in-c/#what-is-a-thread)
 - [Dining Philosophers Problem](https://en.wikipedia.org/wiki/Dining_philosophers_problem)
 - [Pthread Documentation](https://man7.org/linux/man-pages/man7/pthreads.7.html)
 - [Time Management in C](https://man7.org/linux/man-pages/man2/gettimeofday.2.html)
